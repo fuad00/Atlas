@@ -63,7 +63,7 @@ Atlas has no internet permission. It masks most text values and likely identifie
 
 ## Build and test
 
-Use JDK 17 and Android SDK 37. From the project root, run
+Use JDK 21 and Android SDK 37. From the project root, run
 
 ```sh
 ./gradlew testDebugUnitTest lintDebug assembleDebug
