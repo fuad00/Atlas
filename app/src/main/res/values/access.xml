@@ -1,0 +1,31 @@
+<resources>
+    <string name="connect_help">How to connect</string>
+    <string name="copied">Copied</string>
+    <string name="copy">Copy command</string>
+    <string name="access_title">Settings access</string>
+    <string name="access_intro">Atlas reads the settings Android makes available. To import more, enable USB debugging, connect to a computer and run this command in a terminal with ADB.</string>
+    <string name="snapshot">Device snapshot</string>
+    <string name="updated">Updated %1$s</string>
+    <string name="repeat">Repeat the command to refresh.</string>
+    <string name="import_hint">Import System, Secure, Global, DeviceConfig and device properties. Atlas masks most text values and stores the snapshot on this device.</string>
+    <string name="forget">Delete snapshot</string>
+    <string name="system_access">Edit System settings</string>
+    <string name="special">Open Special app access in Android settings.</string>
+    <string name="allowed">Allowed · open settings</string>
+    <string name="request">Request Android permission</string>
+    <string name="secure_access">Secure and Global</string>
+    <string name="revoke">Access granted. Run the command below to revoke it.</string>
+    <string name="grant">Optional. This grants broad system access. For individual changes, use the ADB commands in a setting’s details. Tap Refresh after granting access.</string>
+    <string name="manual">Select a value for a one-time ADB command. In-app editing requires permission and direct access to the current value.</string>
+    <string name="configure">Manage access</string>
+    <string name="manual_hint">Check the current value first. Run the second command separately and refresh the snapshot. Manual changes are not in Atlas history.</string>
+    <string name="restore_command">Restore the value shown here</string>
+    <string name="optional_root">Optional root access</string>
+    <string name="root_summary">Refresh the snapshot without a computer. Atlas runs a fixed set of read commands only when you confirm. Your root manager may remember permission for the whole app.</string>
+    <string name="root_action">Refresh with root</string>
+    <string name="root_confirm">Request root for this snapshot?</string>
+    <string name="root_reading">Reading settings…</string>
+    <string name="root_failure">Root unavailable, denied or incomplete. The previous snapshot is unchanged.</string>
+    <string name="root_done">Snapshot updated</string>
+    <string name="root_allow">Read once</string>
+</resources>

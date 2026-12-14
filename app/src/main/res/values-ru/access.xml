@@ -1,0 +1,31 @@
+<resources>
+    <string name="connect_help">Как подключить</string>
+    <string name="copied">Скопировано</string>
+    <string name="copy">Копировать команду</string>
+    <string name="access_title">Доступ к настройкам</string>
+    <string name="access_intro">Atlas читает доступные настройки Android. Для полного снимка включи отладку по USB, подключи телефон к компьютеру и выполни эту команду в терминале с ADB.</string>
+    <string name="snapshot">Снимок устройства</string>
+    <string name="updated">Обновлено %1$s</string>
+    <string name="repeat">Для обновления повтори команду.</string>
+    <string name="import_hint">Снимок включает System, Secure, Global, DeviceConfig и свойства прошивки. Atlas скрывает большинство текстовых значений и хранит снимок на устройстве.</string>
+    <string name="forget">Забыть снимок</string>
+    <string name="system_access">Изменение System</string>
+    <string name="special">Открой специальный доступ в настройках Android</string>
+    <string name="allowed">Разрешено · открыть настройки</string>
+    <string name="request">Запросить у Android</string>
+    <string name="secure_access">Secure и Global</string>
+    <string name="revoke">Доступ выдан. Чтобы отозвать его, выполни команду ниже.</string>
+    <string name="grant">Необязательно. Это широкое право менять системные параметры. Для разовых правок можно использовать команду в карточке без выдачи постоянного доступа. После выдачи нажми «Обновить».</string>
+    <string name="manual">Выбери вариант для разовой команды ADB. Для записи из приложения нужен доступ и прямое чтение ключа.</string>
+    <string name="configure">Настроить доступ</string>
+    <string name="manual_hint">Проверь значение, затем выполни вторую строку отдельно. После изменения обнови снимок. Эта операция не попадёт в историю Atlas.</string>
+    <string name="restore_command">Вернуть значение из карточки</string>
+    <string name="optional_root">Дополнительный доступ root</string>
+    <string name="root_summary">Обновление снимка без компьютера. Atlas выполняет только фиксированные команды чтения после подтверждения. Менеджер root может запомнить разрешение для всего приложения.</string>
+    <string name="root_action">Обновить через root</string>
+    <string name="root_confirm">Запросить root для этого снимка?</string>
+    <string name="root_reading">Чтение настроек…</string>
+    <string name="root_failure">Root недоступен, запрос отклонён или данные неполные. Предыдущий снимок сохранён.</string>
+    <string name="root_done">Снимок обновлён</string>
+    <string name="root_allow">Прочитать один раз</string>
+</resources>

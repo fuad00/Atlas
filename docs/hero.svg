@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Atlas, Android settings explorer</title>
+  <desc id="desc">The Atlas wordmark beside three sliders over contour lines.</desc>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0.9" x2="1" y2="0.1">
+      <stop stop-color="#0d1f1a"/>
+      <stop offset=".57" stop-color="#10352e"/>
+      <stop offset="1" stop-color="#145546"/>
+    </linearGradient>
+    <linearGradient id="ink">
+      <stop offset=".41" stop-color="#80dca3" stop-opacity="0"/>
+      <stop offset=".62" stop-color="#80dca3" stop-opacity=".28"/>
+      <stop offset=".84" stop-color="#90e0b5" stop-opacity=".49"/>
+      <stop offset="1" stop-color="#90e0b5" stop-opacity=".3"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect width="1200" height="360" rx="30"/>
+    </clipPath>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <circle cx="21" cy="21" r="1.35" fill="#a0f5be" opacity=".14"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="360" fill="url(#ground)"/>
+    <rect width="1200" height="360" fill="url(#grid)"/>
+    <g fill="none" stroke="url(#ink)" stroke-width="1.6">
+      <path d="M0 10 H321 C612 10 487 -246 741 -142 S810 148 1290 -23"/>
+      <path d="M0 25 H339 C618 25 499 -229 750 -126 S819 156 1290 -6"/>
+      <path d="M0 40 H357 C624 40 511 -212 759 -110 S828 164 1290 11"/>
+      <path d="M0 55 H375 C630 55 523 -195 768 -94 S837 172 1290 28"/>
+      <path d="M0 70 H393 C636 70 535 -178 777 -78 S846 180 1290 45"/>
+      <path d="M0 85 H411 C642 85 547 -161 786 -62 S855 188 1290 62"/>
+      <path d="M0 100 H429 C648 100 559 -144 795 -46 S864 196 1290 79"/>
+      <path d="M0 115 H447 C654 115 571 -127 804 -30 S873 204 1290 96"/>
+      <path d="M0 130 H465 C660 130 583 -110 813 -14 S882 212 1290 113"/>
+      <path d="M0 145 H483 C666 145 595 -93 822 2 S891 220 1290 130"/>
+      <path d="M0 160 H501 C672 160 607 -76 831 18 S900 228 1290 147"/>
+      <path d="M0 175 H519 C678 175 619 -59 840 34 S909 236 1290 164"/>
+      <path d="M0 190 H537 C684 190 631 -42 849 50 S918 244 1290 181"/>
+      <path d="M0 205 H555 C690 205 643 -25 858 66 S927 252 1290 198"/>
+      <path d="M0 220 H573 C696 220 655 -8 867 82 S936 260 1290 215"/>
+      <path d="M0 235 H591 C702 235 667 9 876 98 S945 268 1290 232"/>
+      <path d="M0 250 H609 C708 250 679 26 885 114 S954 276 1290 249"/>
+      <path d="M0 265 H627 C714 265 691 43 894 130 S963 284 1290 266"/>
+      <path d="M0 280 H645 C720 280 703 60 903 146 S972 292 1290 283"/>
+      <path d="M0 295 H663 C726 295 715 77 912 162 S981 300 1290 300"/>
+      <path d="M0 310 H681 C732 310 727 94 921 178 S990 308 1290 317"/>
+      <path d="M0 325 H699 C738 325 739 111 930 194 S999 316 1290 334"/>
+      <path d="M0 340 H717 C744 340 751 128 939 210 S1008 324 1290 351"/>
+      <path d="M0 355 H735 C750 355 763 145 948 226 S1017 332 1290 368"/>
+      <path d="M0 370 H753 C756 370 775 162 957 242 S1026 340 1290 385"/>
+      <path d="M0 385 H771 C762 385 787 179 966 258 S1035 348 1290 402"/>
+      <path d="M0 400 H789 C768 400 799 196 975 274 S1044 356 1290 419"/>
+      <path d="M0 415 H807 C774 415 811 213 984 290 S1053 364 1290 436"/>
+      <path d="M0 430 H825 C780 430 823 230 993 306 S1062 372 1290 453"/>
+      <path d="M0 445 H843 C786 445 835 247 1002 322 S1071 380 1290 470"/>
+      <path d="M0 460 H861 C792 460 847 264 1011 338 S1080 388 1290 487"/>
+      <path d="M0 475 H879 C798 475 859 281 1020 354 S1089 396 1290 504"/>
+      <path d="M0 490 H897 C804 490 871 298 1029 370 S1098 404 1290 521"/>
+    </g>
+    <g stroke="#a5edc2" stroke-width="15" stroke-linecap="round">
+      <path d="M87 130V178M115 106V178M143 144V178"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <text x="174" y="185" font-weight="700" font-size="122" letter-spacing="-5" fill="#f4fbf5">Atlas</text>
+      <text x="79" y="256" font-size="44" letter-spacing="-1" fill="#ace8c7">Android settings explorer</text>
+    </g>
+    <g stroke-linecap="round" fill="none">
+      <path stroke="#103d37" stroke-width="20" d="M751 98H1097M751 180H1097M751 262H1097"/>
+      <path stroke="#638b79" stroke-width="8" d="M751 98H1097M751 180H1097M751 262H1097"/>
+      <path stroke="#c5ff96" stroke-width="8" d="M751 98H823M751 180H1003M751 262H881"/>
+    </g>
+    <g stroke="#103d37" stroke-width="10" fill="#c5ff96">
+      <circle cx="823" cy="98" r="26"/>
+      <circle cx="1003" cy="180" r="26"/>
+      <circle cx="881" cy="262" r="26"/>
+    </g>
+  </g>
+</svg>
