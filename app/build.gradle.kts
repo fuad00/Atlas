@@ -10,13 +10,15 @@ android {
         applicationId = "com.fuad00.atlas"
         minSdk = 28
         targetSdk = 37
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.2.1"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    // Make the release independent of whether the source came from Git or a ZIP.
+    buildTypes.getByName("release").vcsInfo.include = false
     // Omit encrypted dependency metadata so third parties can compare rebuilt APKs.
     dependenciesInfo {
         includeInApk = false

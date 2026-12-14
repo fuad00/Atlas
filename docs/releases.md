@@ -7,8 +7,8 @@ The public application ID is `com.fuad00.atlas`. GitHub and F-Droid build from t
 Download the APK and matching checksum from [Releases](https://github.com/fuad00/Atlas/releases). On macOS, run these commands in the download directory. Linux users can use `sha256sum -c` for the first command.
 
 ```sh
-shasum -a 256 -c Atlas-1.2.apk.sha256
-apksigner verify --print-certs Atlas-1.2.apk
+shasum -a 256 -c Atlas-1.2.1.apk.sha256
+apksigner verify --print-certs Atlas-1.2.1.apk
 ```
 
 Compare the SHA-256 certificate digest against [the release fingerprint](signing-cert.sha256). The APK checksum changes with every version. The signing certificate identifies the publisher across versions.
@@ -25,7 +25,7 @@ The release environment is restricted to version tags. The signing step uses the
 
 ## F-Droid
 
-The build needs JDK 21 and Android SDK 37. Run `./gradlew :app:assembleRelease` to build the unsigned APK without GitHub credentials. The build omits encrypted dependency information. The repository provides English and Russian descriptions and English screenshots using the [Fastlane structure](https://f-droid.org/docs/All_About_Descriptions_Graphics_and_Screenshots/).
+The build needs JDK 21 and Android SDK 37. Run `./gradlew :app:assembleRelease` to build the unsigned APK without GitHub credentials. The build omits Git revision data and encrypted dependency information. The repository provides English and Russian descriptions and English screenshots using the [Fastlane structure](https://f-droid.org/docs/All_About_Descriptions_Graphics_and_Screenshots/).
 
 For a [request for packaging](https://f-droid.org/docs/Submitting_to_F-Droid_Quick_Start_Guide/), provide the repository URL, release tag, application ID and Apache-2.0 license. Verify [reproducibility](https://f-droid.org/docs/Reproducible_Builds/) with F-Droid before assuming that downloads from both channels can update one another. Android requires compatible signing identities.
 
