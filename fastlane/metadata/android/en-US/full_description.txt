@@ -1,0 +1,7 @@
+Atlas shows the Android settings your phone exposes, including manufacturer-specific keys. Search for a feature by its description or paste a raw key. Check the source and current value, filter by category and save favorites.
+
+For supported settings, you can preview a change and restore the original value later. Available options depend on your device and permissions. Changes made outside the app are not tracked.
+
+Browse without root. Import a larger snapshot from a computer using ADB, or request a one-time read on a rooted phone. Atlas stores data locally and has no internet permission. Treat snapshots as private.
+
+Choose English or Russian, or follow your device language.

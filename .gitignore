@@ -5,3 +5,13 @@ build/
 local.properties
 *.jks
 *.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+*.apk
+*.aab
+*.idsig
+.env
+keystore.properties
+.DS_Store

@@ -4,10 +4,10 @@ plugins {
 }
 
 android {
-    namespace = "app.atlas.settings"
+    namespace = "com.fuad00.atlas"
     compileSdk = 37
     defaultConfig {
-        applicationId = "app.atlas.settings"
+        applicationId = "com.fuad00.atlas"
         minSdk = 28
         targetSdk = 37
         versionCode = 3
@@ -17,8 +17,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    if (providers.gradleProperty("localSigning").orNull == "true") {
-        buildTypes.getByName("release").signingConfig = signingConfigs.getByName("debug")
+    // Omit encrypted dependency metadata so third parties can compare rebuilt APKs.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
     // Keep every language available offline after an app bundle install.
     bundle { language { enableSplit = false } }

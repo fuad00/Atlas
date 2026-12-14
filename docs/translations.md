@@ -31,7 +31,7 @@ Atlas ships with English and Russian. Android selects the best available transla
 ./gradlew testDebugUnitTest lintDebug assembleDebug
 ```
 
-[Translation tests](../app/src/test/java/app/atlas/settings/TranslationTest.kt) compare each file against English, including keys, blank strings, format arguments, duplicates and registered locales. They also check that the label and description resources match the catalog.
+[Translation tests](../app/src/test/java/com/fuad00/atlas/TranslationTest.kt) compare each file against English, including keys, blank strings, format arguments, duplicates and registered locales. They also check that the label and description resources match the catalog.
 
 On a device, change the language from the header. Open a setting, search for its translated title, then search for the original key. Check long labels, the access sheet and the restore button with a larger system font. Finally select **Use device language** and check that the labels refresh.
 

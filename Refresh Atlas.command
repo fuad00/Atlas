@@ -9,6 +9,6 @@ if ! adb get-state | grep -qx device; then
   echo "Connect one phone and authorize USB debugging."
   exit 1
 fi
-adb shell am start -W -n app.atlas.settings/.MainActivity >/dev/null
-adb shell '(for n in system secure global; do echo "@@atlas/$n"; settings list "$n"; done; echo @@atlas/device_config; device_config list; echo @@atlas/getprop; getprop; echo @@atlas/end) | content write --uri content://app.atlas.settings.snapshot/load'
+adb shell am start -W -n com.fuad00.atlas/.MainActivity >/dev/null
+adb shell '(for n in system secure global; do echo "@@atlas/$n"; settings list "$n"; done; echo @@atlas/device_config; device_config list; echo @@atlas/getprop; getprop; echo @@atlas/end) | content write --uri content://com.fuad00.atlas.snapshot/load'
 echo "Check the snapshot time under Access in Atlas."

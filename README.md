@@ -6,22 +6,22 @@ Android menus vary by manufacturer and software version. If a guide mentions `an
 
 **Android 9+** · **Kotlin + Jetpack Compose** · **Offline** · **No root required**
 
-[Download the preview](https://github.com/fuad00/Atlas/releases/tag/v1.2) · [Get started](#get-started) · [Access and privacy](#access-and-privacy) · [Add a language](docs/translations.md) · [How Atlas works](docs/architecture.md)
+[Download Atlas](https://github.com/fuad00/Atlas/releases/latest) · [Get started](#get-started) · [Access and privacy](#access-and-privacy) · [Add a language](docs/translations.md) · [How Atlas works](docs/architecture.md)
 
 <p align="center">
-  <a href="docs/catalog.png"><img src="docs/catalog.png" width="31%" alt="Atlas catalog showing Android setting names, raw keys, current values and favorites" /></a>
-  <a href="docs/filters.png"><img src="docs/filters.png" width="31%" alt="Filters set to Display and appearance in the Global table" /></a>
-  <a href="docs/change.png"><img src="docs/change.png" width="31%" alt="Reviewing a change in animator duration scale from 1× to 0.5× before confirmation" /></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/1-catalog.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1-catalog.png" width="31%" alt="Atlas catalog showing Android setting names, raw keys, current values and favorites" /></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/2-filters.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2-filters.png" width="31%" alt="Filters set to Display and appearance in the Global table" /></a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/3-change.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3-change.png" width="31%" alt="Reviewing a change in animator duration scale from 1× to 0.5× before confirmation" /></a>
 </p>
 
 <p align="center">
-  <a href="docs/catalog.png">Catalog</a> · <a href="docs/filters.png">Filters</a> · <a href="docs/change.png">Change preview</a>
+  <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/1-catalog.png">Catalog</a> · <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/2-filters.png">Filters</a> · <a href="fastlane/metadata/android/en-US/images/phoneScreenshots/3-change.png">Change preview</a>
   <br><sub>Open any screen at full size. The examples use sample data.</sub>
 </p>
 
 ## Get started
 
-Install the [Atlas 1.2 preview APK](https://github.com/fuad00/Atlas/releases/download/v1.2/Atlas-1.2.apk) or open the project in Android Studio and run the **app** configuration on a phone or emulator. The preview uses a development signing key. You can browse immediately and decide later whether to grant additional access.
+Install the [signed APK from GitHub Releases](https://github.com/fuad00/Atlas/releases/latest) or open the project in Android Studio and run the **app** configuration on a phone or emulator. The official GitHub package is `com.fuad00.atlas`. You can browse immediately and decide later whether to grant additional access.
 
 ### Try the animation example
 
@@ -54,7 +54,7 @@ Connect one device, authorize USB debugging and open **Access**. Run the display
 For an occasional edit, use the commands in the setting’s details. Manual ADB changes have no in-app undo history. The optional `WRITE_SECURE_SETTINGS` grant is broader than the editor. You can revoke it at any time.
 
 ```sh
-adb shell pm revoke app.atlas.settings android.permission.WRITE_SECURE_SETTINGS
+adb shell pm revoke com.fuad00.atlas android.permission.WRITE_SECURE_SETTINGS
 ```
 
 </details>
@@ -76,3 +76,10 @@ Install `app/build/outputs/apk/debug/app-debug.apk` on a connected device with `
 - **Translate Atlas** by adding [three Android resource files and one locale entry](docs/translations.md). The language picker reads the same registry as Android.
 - **Explain another key** by adding its label and optional description to the [catalog](app/src/main/res/values/catalog.xml). Labels and edit permissions are independent.
 - **Add a supported control** using the [architecture guide](docs/architecture.md). Include the Android table, accepted values and a test for an unexpected value.
+
+
+## Releases and license
+
+GitHub Actions builds and signs the APK from each version tag. See the [release guide](docs/releases.md) for verification, signing and F-Droid metadata.
+
+Atlas is licensed under [Apache 2.0](LICENSE).

@@ -1,0 +1,1 @@
+First public release. Search by key or translated label, filter the catalog and review changes before applying them. Supports English and Russian, offline browsing, optional ADB snapshots and optional root access for reading.

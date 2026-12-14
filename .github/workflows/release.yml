@@ -1,0 +1,74 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check release tag
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+          echo "APK=Atlas-${GITHUB_REF_NAME#v}.apk" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/android
+      - name: Test and build unsigned APK
+        run: ./gradlew --no-daemon --no-build-cache testDebugUnitTest lintDebug assembleRelease
+      - name: Verify application ID and version
+        run: |
+          set -euo pipefail
+          out=app/build/outputs/apk/release
+          jq -e --arg version "${GITHUB_REF_NAME#v}" '
+            .applicationId == "com.fuad00.atlas" and
+            (.elements | length) == 1 and
+            .elements[0].versionName == $version and
+            .elements[0].outputFile == "app-release-unsigned.apk"
+          ' "$out/output-metadata.json"
+          test -s "$out/app-release-unsigned.apk"
+          tools="$(find "$ANDROID_HOME/build-tools" -mindepth 2 -maxdepth 2 -name apksigner | sort -V | tail -1)"
+          test -x "$tools"
+          echo "APKSIGNER=$tools" >> "$GITHUB_ENV"
+      - name: Sign with the Atlas release key
+        env:
+          KEYSTORE: ${{ secrets.ATLAS_KEYSTORE_BASE64 }}
+          SIGNING_PASSWORD: ${{ secrets.ATLAS_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$(mktemp "$RUNNER_TEMP/atlas.XXXXXXXX")"
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$KEYSTORE" | base64 --decode > "$key"
+          unset KEYSTORE
+          "$APKSIGNER" sign --ks "$key" --ks-type PKCS12 --ks-key-alias atlas \
+            --ks-pass env:SIGNING_PASSWORD --key-pass env:SIGNING_PASSWORD \
+            --v4-signing-enabled false --out "$APK" \
+            app/build/outputs/apk/release/app-release-unsigned.apk
+      - name: Check signature and create checksum
+        run: |
+          set -euo pipefail
+          digest="$("$APKSIGNER" verify --print-certs "$APK" | awk '/Signer #1 certificate SHA-256 digest:/{print $NF}')"
+          test "$digest" = "$(cat docs/signing-cert.sha256)"
+          sha256sum "$APK" > "$APK.sha256"
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          notes="docs/releases/$GITHUB_REF_NAME.md"
+          args=(--generate-notes)
+          if [ -s "$notes" ]; then args=(--notes-file "$notes"); fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Atlas ${GITHUB_REF_NAME#v}" \
+            "${args[@]}" "$APK" "$APK.sha256"
